@@ -1,5 +1,5 @@
 .home-contact {
-  padding: 48px 0 32px;
+  padding-block: var(--space-section) 40px;
   background: var(--color-navy);
   color: var(--color-white);
 }
@@ -15,20 +15,26 @@
 .home-contact__main {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  gap: 24px;
+}
+
+.home-contact__intro {
+  display: flex;
+  flex-direction: column;
   gap: 16px;
 }
 
 .home-contact h2 {
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: var(--text-h2);
   line-height: 1;
+  text-wrap: balance;
 }
 
 .home-contact__highlight {
   color: var(--color-sun);
 }
 
-.home-contact__main > p {
+.home-contact__intro > p {
   margin: 0;
   font-size: 1.1875rem;
 }
@@ -37,11 +43,18 @@
   display: flex;
   flex-direction: column;
   align-self: start;
-  gap: 6px;
+  gap: 20px;
   padding: 20px;
-  border-radius: 22px;
+  border-radius: var(--radius-card);
   background: var(--color-cream);
   color: var(--color-navy);
+}
+
+.home-contact__group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
 }
 
 .home-contact__card p {
@@ -49,16 +62,11 @@
 }
 
 .home-contact__label {
-  margin-top: 10px;
   color: var(--color-text-accent);
   font-size: 0.875rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-}
-
-.home-contact__label:first-child {
-  margin-top: 0;
 }
 
 .home-contact__value {
@@ -91,19 +99,39 @@
 }
 
 @media (min-width: 768px) {
-  .home-contact {
-    padding-block: 88px 40px;
-  }
-
   .home-contact__card {
     padding: 32px;
-    border-radius: 28px;
+    border-radius: var(--radius-panel);
   }
 }
 
 @media (min-width: 960px) {
   .home-contact__inner {
     grid-template-columns: 1.1fr 1fr;
-    gap: 48px;
+    grid-template-areas:
+      'intro .'
+      'form card';
+    column-gap: 48px;
+    row-gap: 24px;
+  }
+
+  .home-contact__main {
+    display: contents;
+  }
+
+  .home-contact__intro {
+    grid-area: intro;
+  }
+
+  .home-contact__form {
+    grid-area: form;
+  }
+
+  .home-contact__card {
+    grid-area: card;
+  }
+
+  .home-contact__inner:not(:has(.home-contact__form)) {
+    grid-template-areas: 'intro card';
   }
 }

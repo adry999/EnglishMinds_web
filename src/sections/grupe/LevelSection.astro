@@ -1,10 +1,10 @@
 ---
 import type { Level } from '@shared/content/site';
+import { withBase } from '@shared/lib/with-base';
 import Button from '@shared/ui/Button.astro';
 import Eyebrow from '@shared/ui/Eyebrow.astro';
 import Photo from '@shared/ui/Photo.astro';
 import Star from '@shared/ui/Star.astro';
-import { withBase } from '@shared/lib/with-base';
 import './LevelSection.css';
 
 interface Props {
@@ -15,13 +15,9 @@ const { level } = Astro.props;
 ---
 <section class="level-section" id={level.slug} aria-labelledby={`${level.slug}-heading`}>
   <div class="level-section__intro">
-    <Eyebrow>{`Nivelul ${level.name} · ${level.ageGroup}`}</Eyebrow>
+    <Eyebrow>{level.ageGroup}</Eyebrow>
     <h2 id={`${level.slug}-heading`}>{level.name}</h2>
     <p class="level-section__description">{level.description}</p>
-    <div class="level-section__actions">
-      <Button class="level-section__primary" href={`/lectie-demo/?grupa=${level.slug}`}>Rezervă lecția demo gratuită</Button>
-      <a class="level-section__test" href={withBase('/test-de-nivel/')}>Nu știi nivelul? Fă testul <span aria-hidden="true">→</span></a>
-    </div>
   </div>
   <div class="level-section__photo">
     <Photo photo={level.photo} alt="" sizes="(min-width: 1100px) 485px, (min-width: 768px) calc(100vw - 60px), calc(100vw - 44px)" />
@@ -33,5 +29,9 @@ const { level } = Astro.props;
         <li><Star size={30} /> <span>{outcome}</span></li>
       ))}
     </ul>
+  </div>
+  <div class="level-section__actions">
+    <Button class="level-section__primary" href={`/lectie-demo/?grupa=${level.slug}`}>Rezervă lecția demo gratuită</Button>
+    <a class="level-section__test" href={withBase('/test-de-nivel/')}>Nu știi nivelul? Fă testul de nivel <span aria-hidden="true">→</span></a>
   </div>
 </section>
