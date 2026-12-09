@@ -39,38 +39,6 @@
   font-size: 1.1875rem;
 }
 
-.home-contact__alt {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-  width: 100%;
-  max-width: 640px;
-}
-
-.home-contact__or {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  margin: 0;
-  color: rgb(255 255 255 / 0.8);
-  font-size: 0.9375rem;
-  font-weight: 800;
-}
-
-.home-contact__or::before,
-.home-contact__or::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: rgb(255 255 255 / 0.3);
-}
-
-.home-contact__or + .button {
-  align-self: stretch;
-}
-
 .home-contact__card {
   display: flex;
   flex-direction: column;
@@ -112,6 +80,10 @@
   text-decoration: none;
 }
 
+.home-contact__whatsapp {
+  margin-top: 16px;
+}
+
 .home-contact__maps {
   color: var(--color-text-accent);
   font-weight: 800;
@@ -138,8 +110,7 @@
     grid-template-columns: 1.1fr 1fr;
     grid-template-areas:
       'intro .'
-      'form card'
-      'alt card';
+      'form card';
     column-gap: 48px;
     row-gap: 24px;
   }
@@ -156,17 +127,11 @@
     grid-area: form;
   }
 
-  .home-contact__alt {
-    grid-area: alt;
-  }
-
   .home-contact__card {
     grid-area: card;
   }
 
   .home-contact__inner:not(:has(.home-contact__form)) {
-    grid-template-areas:
-      'intro card'
-      'alt card';
+    grid-template-areas: 'intro card';
   }
 }

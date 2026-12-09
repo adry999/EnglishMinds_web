@@ -44,7 +44,7 @@ describe('home sections', () => {
   it('levels overview has a separate eyebrow above the h2', async () => {
     const html = await render(LevelsOverview);
     expect(html).toMatch(/<p class="eyebrow eyebrow--accent"[^>]*>Grupele de vârstă<\/p>/);
-    expect(html).toMatch(/<h2 id="cursuri-heading"[^>]*>Structura cursurilor<\/h2>/);
+    expect(html).toMatch(/<h2 id="cursuri-heading"[^>]*>Cinci grupe, pe vârste și niveluri<\/h2>/);
   });
 
   it('renders the three value cards in order', async () => {
@@ -72,14 +72,13 @@ describe('home sections', () => {
     expect(html).toContain('href="https://www.google.com/maps/search/?api=1&amp;query=');
     expect(html).toContain('<form id="viitor"></form>');
     expect(html).toContain('Lasă-ne un număr de telefon');
-    expect(html).toContain('Scrie-ne pe WhatsApp</a>');
-    expect(html).toContain('class="home-contact__or"');
+    expect(html).toMatch(/class="home-contact__card"[\s\S]*Scrie-ne pe WhatsApp<\/a>/);
   });
 
   it('contact section does not promise a phone form when no form is slotted', async () => {
     const html = await render(HomeContact);
     expect(html).not.toContain('Lasă-ne un număr de telefon');
     expect(html).toContain('Scrie-ne pe WhatsApp sau sună-ne și stabilim ziua și ora.');
-    expect(html).not.toContain('class="home-contact__or"');
+    expect(html).toContain('Scrie-ne pe WhatsApp</a>');
   });
 });

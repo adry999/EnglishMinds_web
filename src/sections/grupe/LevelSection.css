@@ -33,6 +33,21 @@
   width: 100%;
 }
 
+.level-section__test {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 4px;
+  min-height: var(--touch-target);
+  color: var(--color-text-accent);
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.level-section__test:hover {
+  text-decoration: underline;
+}
+
 .level-section__photo {
   overflow: hidden;
   border: 6px solid var(--color-sun);
@@ -81,6 +96,8 @@
   .level-section__actions {
     flex-direction: row;
     flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
     width: auto;
   }
 }

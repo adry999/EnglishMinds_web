@@ -16,10 +16,6 @@ const hasForm = Astro.slots.has('default');
           : 'Scrie-ne pe WhatsApp sau sună-ne și stabilim ziua și ora.'}</p>
       </div>
       {hasForm && <div class="home-contact__form"><slot /></div>}
-      <div class="home-contact__alt">
-        {hasForm && <p class="home-contact__or">sau</p>}
-        <WhatsAppButton label="Scrie-ne pe WhatsApp" />
-      </div>
     </div>
     <div class="home-contact__card">
       <div class="home-contact__group">
@@ -34,6 +30,9 @@ const hasForm = Astro.slots.has('default');
       <div class="home-contact__group">
         <p class="home-contact__label">Instagram</p>
         <a class="home-contact__value" href={contact.instagramUrl} target="_blank" rel="noopener noreferrer">{contact.instagramHandle}<span class="visually-hidden"> (se deschide într-un tab nou)</span></a>
+      </div>
+      <div class="home-contact__whatsapp">
+        <WhatsAppButton label="Scrie-ne pe WhatsApp" />
       </div>
     </div>
   </div>
