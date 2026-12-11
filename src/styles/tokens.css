@@ -13,6 +13,7 @@
   --color-text-accent: #b8461a;
   --color-whatsapp: #25d366;
   --color-white: #fff;
+  --color-white-line: rgb(255 255 255 / 0.18);
 
   --gradient-hero:
     linear-gradient(to bottom, var(--color-orange) 0, rgb(236 100 35 / 0) 160px),
