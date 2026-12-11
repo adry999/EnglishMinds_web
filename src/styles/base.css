@@ -51,10 +51,15 @@ h3 {
   font-weight: 900;
   line-height: 1.05;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 a {
   color: inherit;
+}
+
+a[href^='tel:'] {
+  white-space: nowrap;
 }
 
 :focus-visible {
@@ -104,5 +109,9 @@ a {
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+a[href^="tel:"] {
   white-space: nowrap;
 }
