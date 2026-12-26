@@ -15,8 +15,17 @@ Bifează în ordine. Fiecare punct spune unde se face.
 - [ ] **Pictograma oficială ANPC – SAL:** se descarcă de pe anpc.ro (Ordinul ANPC 449/2022, modificat prin Ordinul 270/2026) și se salvează ca `src/assets/legal/anpc-sal.png` (sau `.svg`, `.webp`). Subsolul o folosește automat, la 250×50 px. Până atunci apare un buton text de aceeași mărime. Nu desena pictograma singur.
 - [ ] **Botul de Telegram (opțional):** token și chat id în variabilele aplicației Node, pașii sunt în [`server.md`](server.md) („Notificarea pe Telegram”).
 - [ ] **ID-urile de măsurare (GA4, Meta Pixel, Google Ads și eticheta conversiei Lead):** `src/shared/content/site.ts` → `tracking`.
-- [ ] **Verificarea juridică** a celor 3 pagini (`src/content/legal/`), a bannerului de cookie-uri și a textului bifei de acord din formular. Jurist: baza legală a transferului către Telegram (art. 6 alin. (1) lit. b GDPR, prelucrare în afara UE) din secțiunea „Transferuri în afara UE” a politicii de confidențialitate.
-- [ ] **Articole de blog (opțional):** `src/content/blog/`, vezi [`continut.md`](continut.md) §2 (draft și coperți).
+- [ ] **Verificarea juridică** a celor 3 pagini (`src/content/legal/`), a bannerului de cookie-uri și a textului bifei de acord din formular. După aviz, completează data în `src/shared/content/site.ts` → `legal.reviewedOn`: nota „Document în curs de verificare juridică” dispare de pe cele 3 pagini. Dacă textul s-a schimbat, crește și `POLICY_VERSION` și `COOKIE_REVISION`. Jurist: baza legală a transferului către Telegram (art. 6 alin. (1) lit. b GDPR, prelucrare în afara UE) din secțiunea „Transferuri în afara UE” a politicii de confidențialitate.
+- [ ] **Întrebări pentru jurist, din auditul din decembrie 2026:**
+  - UTM-urile din adresă ajung la server și fără acord de cookie-uri.
+  - Politica spune că statisticile nu primesc numele sau telefonul; GA4 primește grupa de vârstă și formularul din care a venit cererea, iar Meta un nume de conținut.
+  - Lista de drepturi nu are dreptul la opoziție, deși amprenta IP se bazează pe interesul legitim.
+  - Termenii numesc prețurile „orientative”, deși pe site apar un preț și o ofertă.
+  - Audio-ul testului folosește vocea browserului; în Chrome, ea poate trimite textul întrebării la Google.
+  - Afirmațiile „Rezultate vizibile după prima lună” și „pregătit pentru examen” după 12 întrebări.
+  - Politica spune că serverele găzduirii sunt în Uniunea Europeană: confirmă după alegerea hostingului.
+- [ ] **Textele cu dată:** „Ofertă pre-sale 2026” (`site.ts` → `offer.label` și întrebarea din `faq`) și „Start înscrieri pentru noul an școlar” (`src/sections/home/HomeHero.astro`).
+- [ ] **Articole de blog (opțional):** `src/content/blog/`, vezi [`continut.md`](continut.md) §2 (draft și coperți). Cât timp toate sunt `draft: true`, „Blog” lipsește din meniu, din subsol și din sitemap. La publicare actualizează și `publishedAt`.
 
 ## 1b. Obligații legale în afara site-ului
 
@@ -36,6 +45,9 @@ Acestea nu se rezolvă în cod. Fără ele site-ul poate fi corect, dar activita
 
 - [ ] Pașii din [`publicare.md`](publicare.md) §2 (GitHub) și §3 (cPanel).
 - [ ] Staging are propria aplicație Node (Application URL `/api` pe subdomeniul de staging, alt Application root), propria bază de date MySQL și propriile variabile de mediu.
+- [ ] Fișierul `.env` pentru joburile cron există, cu drepturi `600` ([`server.md`](server.md) §3). E o a doua copie a parolelor: la schimbarea unei parole actualizează și panoul, și fișierul.
+- [ ] **Copii de siguranță:** hostingul face backup zilnic la MySQL. Notează cât se păstrează și cum se restaurează.
+- [ ] **Livrarea emailurilor:** cPanel → Email Deliverability arată SPF și DKIM valide pentru domeniul din `MAIL_FROM`, iar domeniul are o înregistrare DMARC. Dacă emailul domeniului e în altă parte (de exemplu Google Workspace), cPanel → Email Routing e pe **Remote Mail Exchanger**; altfel notificările rămân pe server.
 - [ ] `DEPLOY_WEB_ROOT` și `DEPLOY_APP_ROOT` sunt diferite în `staging` față de `production`.
 - [ ] Folderul subdomeniului de staging este în afara lui `public_html` (de exemplu `/home/utilizator/staging.englishminds.ro`).
 
@@ -46,6 +58,7 @@ Acestea nu se rezolvă în cod. Fără ele site-ul poate fi corect, dar activita
 
 ## 5. Staging
 
+- [ ] Branch-ul `staging` există (se creează din `main`).
 - [ ] Prima publicare pe staging, supravegheată: push pe branch-ul `staging`, urmărește în GitHub → Actions → Deploy.
 - [ ] Parcurge complet [`staging.md`](staging.md).
 
@@ -57,9 +70,13 @@ Acestea nu se rezolvă în cod. Fără ele site-ul poate fi corect, dar activita
 
 ## 7. Producție
 
-- [ ] Merge din `staging` în `main`.
+- [ ] Modificările de test făcute pe `staging` sunt anulate.
+- [ ] Merge din `staging` în `main`. Dacă nu e nimic de îmbinat, Deploy nu pornește singur: GitHub → Actions → Deploy → **Run workflow**, cu `target` = `production` și `ref` = SHA-ul din `main`.
 - [ ] În GitHub → Actions → Deploy: aprobă publicarea în așteptare pe `production` (Review deployments → Approve and deploy), sau repornește rularea (Re-run) după aprobare.
 - [ ] Verifică în Actions că Deploy a trecut și că `https://englishminds.ro` arată noua versiune.
+- [ ] `https://englishminds.ro/api/health` răspunde `200` (503 înseamnă că baza de date nu răspunde).
+- [ ] Trimite imediat un formular real: cererea ajunge pe email, nu în spam. Apoi șterge-o din baza de date ([`date-personale.md`](date-personale.md)).
+- [ ] Un monitor extern gratuit (de exemplu UptimeRobot) verifică `/api/health` la 5 minute și trimite alertă.
 
 ## 8. După lansare
 
@@ -68,7 +85,7 @@ Acestea nu se rezolvă în cod. Fără ele site-ul poate fi corect, dar activita
 - [ ] **Google Ads:** conversia „Lead”, cu eticheta din `site.ts`.
 - [ ] **Meta:** evenimentul `Lead` vizibil în Events Manager.
 - [ ] Setările din [`taguri.md`](taguri.md) (Advanced Matching etc.) verificate.
-- [ ] Un formular de test trimis, apoi șters din baza de date ([`date-personale.md`](date-personale.md)).
+- [ ] Săptămânal, cererile neanunțate: `SELECT id, created_at FROM leads WHERE notified_at IS NULL` în phpMyAdmin ([`server.md`](server.md) §3).
 - [ ] Lighthouse rulat pe producție.
 - [ ] **CSP Report-Only după lansare:** adaugă antetul `Content-Security-Policy-Report-Only` (în `public/.htaccess`), urmărește rapoartele o perioadă, apoi trece la `Content-Security-Policy` obligatoriu. Nu se pune direct în mod obligatoriu: tagurile Google și Meta și scripturile inline Astro cer o politică calibrată.
 
