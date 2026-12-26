@@ -26,7 +26,7 @@ Staging-ul se publică automat din branch-ul `staging` (vezi [`publicare.md`](pu
 - [ ] O configurare greșită nu publică variabilele de mediu.
   - Verificare: pe staging, schimbă temporar `MAIL_TO` în `gresit`, repornește aplicația și deschide `https://<staging>/api/health`: trebuie să apară o pagină de eroare simplă (500/503), fără nume sau valori de variabile. În logul aplicației apare doar „cannot start: invalid or missing configuration (MAIL_TO)”. Apoi restabilește valoarea.
 - [ ] `.htaccess`-ul aplicației conține `PassengerFriendlyErrorPages off`.
-  - Verificare: în folderul aplicației Node (`DEPLOY_APP_ROOT`) deschide `.htaccess` și verifică linia (vezi [`publicare.md`](publicare.md) §3).
+  - Verificare: deschide `.htaccess`-ul care conține liniile `Passenger…` (de obicei `DEPLOY_WEB_ROOT/api/.htaccess`) și verifică linia (vezi [`publicare.md`](publicare.md) §3).
 
 ## Email
 

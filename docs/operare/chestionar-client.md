@@ -30,19 +30,31 @@ Pe site apar acum datele de mai jos. Sunt corecte?
 - Ce manual Cambridge folosiți (titlul seriei)?
 - Prețul lunar:
 - Pe site scrie „3 ore pe săptămână”. E corect?
+- Grupele de pe site sunt: Starters (5–6 ani), Pre A1 (7–8 ani), Movers (9–10 ani), Flyers (11–12 ani) și A2 Key (13–14 ani). Numele și vârstele sunt corecte? (La Cambridge, „Starters” și „Pre A1” sunt același nivel.)
+- Pe pagina Grupe, fiecare grupă are o listă „La finalul anului”. Rezultatele scrise acolo sunt corecte?
+- După A2 Key, site-ul spune că urmează B1 Preliminary. Predați și B1?
+- Pe site scrie „Rezultate vizibile după prima lună”. Pe ce vă bazați? Dacă nu se poate dovedi, scoatem afirmația.
+- Folosiți doar manuale Cambridge? (Într-o fotografie de pe site se vede și un caiet Pearson.)
+- Cum decurge lecția demo: cât durează, individual sau în grup?
+- Cum se numește profesoara? Un articol scrie „Profesoara Ema”, dar pe site Ema este mascota.
 
 ## 4. Oferta pre-sale
 
 Pe site apar „Ofertă pre-sale 2026: 4 + 1 lună cadou” și „Reducere pentru primii 20 înscriși”. Legea cere ca toate condițiile ofertei să fie scrise clar (Legea 363/2007).
 
+- Oferta mai e valabilă? Sub ce nume (anul 2026 rămâne)?
+- Pe prima pagină scrie „Start înscrieri pentru noul an școlar”. Ce text punem la lansare?
 - Până când e valabilă oferta?
 - Pentru ce cursuri sau grupe se aplică?
 - Cât este reducerea pentru primii 20 de înscriși?
 - Cum se numără primii 20 (după data înscrierii, după data plății)?
-- Cele două oferte se cumulează?
+- Cele două oferte se cumulează? (Răspunsul se adaugă la `offer.terms.appliesTo`.)
 
 ## 5. Tabăra de vară
 
+- Se ține tabăra în 2027? Dacă nu se știe încă, ascundem pagina până la anunț.
+- Unde are loc? Pe site am pus adresa academiei.
+- Locurile sunt limitate? Câte sunt?
 - Anul și perioada (datele de început și de sfârșit, pe serii dacă sunt mai multe):
 - Vârstele copiilor:
 - Programul zilnic (de la ce oră până la ce oră):
@@ -58,14 +70,23 @@ Pe site sunt 4 articole pregătite, încă nepublicate. Clientul le citește pe 
 - Sunt de acord să fie publicate? Ce ar schimba?
 - În articolul despre Starters, Movers și Flyers: descrierea „Ce facem noi la curs” e corectă?
 
-## 7. Conturi și acces
+## 7. Imagini
 
+- Fișierul cu mascota Ema, separat, pe fundal transparent. Acum folosim o grafică de Instagram care are text pe ea.
+- Logo-ul, ca fișier (SVG sau PNG mare).
+- Fotografii de cel puțin 1200 px lățime de la cursuri, pentru site și pentru articole.
+- Aveți acordul scris al părinților pentru copiii care se văd în fotografiile de pe site?
+
+## 8. Conturi și acces
+
+- Adresa de email care primește cererile de pe site (o singură adresă):
+- Cine șterge, lunar, emailurile și mesajele Telegram cu cereri mai vechi de 12 luni? Politica de confidențialitate promite asta.
 - Hostingul: firma, pachetul, acces cPanel (se trimit separat, nu pe email).
 - Domeniul: la ce registrar e și cine are acces.
 - Google Analytics, Google Ads, Meta (Facebook/Instagram) Business: există conturi? Cine e administrator?
 - Telegram: pe ce cont vreți să primiți notificările cu cererile noi?
 
-## 8. Acte în afara site-ului
+## 9. Acte în afara site-ului
 
 Nu le facem noi, dar trebuie să existe la lansare (detalii în [`lansare.md`](lansare.md) §1b):
 
