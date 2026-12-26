@@ -11,3 +11,7 @@ export function isIndexable(env: SiteEnv): boolean {
 export function leadSubmissionEnabled(env: SiteEnv): boolean {
   return env !== 'preview';
 }
+
+export function draftsVisible(dev: boolean, env: SiteEnv): boolean {
+  return dev || env === 'preview';
+}

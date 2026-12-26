@@ -23,7 +23,7 @@ Când ceri o lecție demo, ne trimiți:
 
 ## Ce nu colectăm
 
-- Numele copilului. Diploma de la testul de nivel se face doar în browserul tău și nu ajunge la noi.
+- Numele copilului. Diploma de la testul de nivel se face doar în browserul tău. Numele scris pe ea ajunge la noi doar dacă alegi tu să ne trimiți rezultatul pe WhatsApp.
 - Răspunsurile copilului la test.
 - User-agent-ul (datele despre browserul tău).
 

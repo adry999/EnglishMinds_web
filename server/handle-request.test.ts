@@ -9,11 +9,16 @@ const lead = aLeadSubmission();
 let repository: FakeLeadRepository;
 let rateLimiter: FakeRateLimiter;
 let handle: RequestHandler;
+let databaseError: Error | null;
 
 beforeEach(() => {
   repository = new FakeLeadRepository();
   rateLimiter = new FakeRateLimiter();
+  databaseError = null;
   handle = createRequestHandler({
+    checkDatabase: async () => {
+      if (databaseError) throw databaseError;
+    },
     repository,
     rateLimiter,
     dispatcher: new FakeDispatcher(),
@@ -35,6 +40,13 @@ describe('handle request', () => {
     expect(response.headers.get('cache-control')).toBe('no-store');
     expect(response.headers.get('x-content-type-options')).toBe('nosniff');
     expect(await response.json()).toEqual({ ok: true, policyVersion: '2' });
+  });
+
+  it('answers /api/health with 503 and no details when the database is unreachable', async () => {
+    databaseError = new Error('ECONNREFUSED db.internal:3306');
+    const response = await handle(new Request(`${BASE}/api/health`), context);
+    expect(response.status).toBe(503);
+    expect(await response.text()).toBe(JSON.stringify({ ok: false, error: 'database' }));
   });
 
   it('answers unknown routes with a JSON 404', async () => {

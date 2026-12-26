@@ -47,10 +47,10 @@ afterAll(() => {
 });
 
 describe('server bundle', () => {
-  it('serves /api/health', async () => {
+  it('reports the unreachable test database on /api/health', async () => {
     const response = await fetch(`${base}/api/health`);
-    expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ ok: true, policyVersion: '2' });
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ ok: false, error: 'database' });
   });
 
   it('answers an unknown POST with a JSON 404 without hanging', async () => {
@@ -63,9 +63,9 @@ describe('server bundle', () => {
     expect(await response.json()).toEqual({ ok: false, error: 'not_found' });
   });
 
-  it('answers HEAD /api/health with 200', async () => {
+  it('answers HEAD /api/health like GET', async () => {
     const response = await fetch(`${base}/api/health`, { method: 'HEAD' });
-    expect(response.status).toBe(200);
+    expect(response.status).toBe(503);
   });
 
   it('answers an unparsable request target with 500 and keeps serving', async () => {
@@ -83,7 +83,7 @@ describe('server bundle', () => {
     expect(stderr).toContain('path: null');
     expect(stderr).not.toContain('http://localhost');
     const health = await fetch(`${base}/api/health`);
-    expect(health.status).toBe(200);
+    expect(health.status).toBe(503);
   });
 
   it('answers a valid lead with a generic 500 when the database is unreachable', async () => {

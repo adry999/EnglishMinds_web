@@ -1,6 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { siteEnv } from '@shared/seo/site-env';
-import { draftsVisible } from '../model/draft-visibility';
+import { draftsVisible, siteEnv } from '@shared/seo/site-env';
 import { sortNewestFirst } from '../model/sort-newest-first';
 
 export type BlogPost = CollectionEntry<'blog'>;

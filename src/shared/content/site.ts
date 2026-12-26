@@ -139,7 +139,7 @@ const faq: readonly FaqEntry[] = [
   {
     question: 'Cum aflu nivelul copilului?',
     answer:
-      'Faceți testul de nivel de pe site, apoi veniți la lecția demo gratuită. Acolo stabilim grupa potrivită.',
+      'Fă testul de nivel de pe site, apoi vino la lecția demo gratuită. Acolo stabilim grupa potrivită.',
   },
   { question: 'Câte ore pe săptămână sunt cursurile?', answer: `${courseFacts.duration}.` },
   {
@@ -223,6 +223,9 @@ export const site = {
     cui: 'TODO: CUI',
     registrationNumber: 'TODO: nr. Registrul Comerțului (J…)',
     registeredOffice: 'TODO: sediul social',
+  },
+  legal: {
+    reviewedOn: 'TODO: data avizului juridic pentru confidențialitate, cookies și termeni',
   },
   tracking: {
     gtmContainerId: '',

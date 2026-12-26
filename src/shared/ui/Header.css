@@ -162,7 +162,7 @@
   }
 
   .site-header__toggle[hidden] {
-    display: grid;
+    display: grid !important;
   }
 }
 

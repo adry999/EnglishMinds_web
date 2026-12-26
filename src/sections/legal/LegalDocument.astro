@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
 import { COOKIE_INVENTORY, COOKIE_REVISION } from '@features/consent';
+import { findTodoMarkers } from '@shared/content/find-todo-markers';
 import { site } from '@shared/content/site';
 import { POLICY_VERSION } from '@shared/contracts/policy';
 import OfferTerms from './OfferTerms.astro';
@@ -23,11 +24,12 @@ const updatedLabel = updatedAt.toLocaleDateString('ro-RO', {
   year: 'numeric',
   timeZone: 'UTC',
 });
+const awaitingReview = findTodoMarkers(site.legal).length > 0;
 const categoryLabel = { necessary: 'Necesare', analytics: 'Statistici', marketing: 'Marketing' } as const;
 ---
 <article class="legal">
   <h1>{entry.data.title}</h1>
-  <p class="legal__draft" role="note">Document în curs de verificare juridică.</p>
+  {awaitingReview && <p class="legal__draft" role="note">Document în curs de verificare juridică.</p>}
   <p class="legal__updated">
     Actualizat la <time datetime={updatedAt.toISOString().slice(0, 10)}>{updatedLabel}</time>
   </p>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isIndexable, leadSubmissionEnabled, siteEnv } from './site-env';
+import { draftsVisible, isIndexable, leadSubmissionEnabled, siteEnv } from './site-env';
 
 describe('siteEnv', () => {
   it('recognises production and staging and defaults to development', () => {
@@ -36,5 +36,19 @@ describe('leadSubmissionEnabled', () => {
     expect(leadSubmissionEnabled('production')).toBe(true);
     expect(leadSubmissionEnabled('staging')).toBe(true);
     expect(leadSubmissionEnabled('development')).toBe(true);
+  });
+});
+
+describe('draftsVisible', () => {
+  it('shows drafts on the client preview', () => {
+    expect(draftsVisible(false, 'preview')).toBe(true);
+  });
+
+  it('shows drafts in the dev server', () => {
+    expect(draftsVisible(true, 'development')).toBe(true);
+  });
+
+  it.each(['production', 'staging', 'development'] as const)('hides drafts in a %s build', (env) => {
+    expect(draftsVisible(false, env)).toBe(false);
   });
 });

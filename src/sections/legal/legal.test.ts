@@ -1,6 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
 import { COOKIE_INVENTORY } from '@features/consent';
+import { findTodoMarkers } from '@shared/content/find-todo-markers';
 import { site } from '@shared/content/site';
 import LegalDocument from './LegalDocument.astro';
 
@@ -18,7 +19,7 @@ async function render(props: { showCookies?: boolean; showPolicyVersion?: boolea
 }
 
 describe('LegalDocument', () => {
-  it('shows the operator block, the draft note and the update date', async () => {
+  it('shows the operator block and the update date', async () => {
     const html = await render({});
     expect(html).toContain('<h1>Politica de test</h1>');
     expect(html).toContain(site.company.legalName);
@@ -29,9 +30,13 @@ describe('LegalDocument', () => {
     expect(html).toContain(`<a href="mailto:${site.contact.email}">${site.contact.email}</a>`);
     expect(html).toContain(`href="tel:${site.contact.phoneE164}"`);
     expect(html).toContain(`${site.contact.street}, ${site.contact.city}`);
-    expect(html).toContain('class="legal__draft" role="note"');
     expect(html).toContain('<time datetime="2026-10-12');
     expect(html).toContain('12 octombrie 2026');
+  });
+
+  it('shows the draft note only until the legal review date is filled in', async () => {
+    const awaitingReview = findTodoMarkers(site.legal).length > 0;
+    expect((await render({})).includes('class="legal__draft" role="note"')).toBe(awaitingReview);
   });
 
   it('with showCookies lists every cookie from the inventory', async () => {

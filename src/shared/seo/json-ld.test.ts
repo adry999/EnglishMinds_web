@@ -46,12 +46,11 @@ describe('organizationJsonLd', () => {
 });
 
 describe('organizationJsonLd, optional fields', () => {
-  it('adds email, logo, image and the served area when given', () => {
+  it('adds email, image and the served area when given', () => {
     const out = organizationJsonLd({ ...ORG, email: 'salut@englishminds.ro', image: 'https://englishminds.ro/_astro/og.jpg' });
     expect(out).toMatchObject({
       email: 'salut@englishminds.ro',
       image: 'https://englishminds.ro/_astro/og.jpg',
-      logo: 'https://englishminds.ro/_astro/og.jpg',
       areaServed: 'Cluj-Napoca',
     });
   });

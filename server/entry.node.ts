@@ -55,6 +55,7 @@ function loadEnvironment(): Environment {
 const env = loadEnvironment();
 const pool = createDatabasePool(env.db);
 const handle = createRequestHandler({
+  checkDatabase: () => pool.query('SELECT 1'),
   repository: createMysqlLeadRepository(pool),
   rateLimiter: createMysqlRateLimiter(pool),
   dispatcher: createLeadDispatcher(createChannels(env), consoleLogger),

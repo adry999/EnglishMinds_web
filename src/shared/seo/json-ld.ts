@@ -57,7 +57,7 @@ export function organizationJsonLd(input: OrganizationInput): object {
       addressCountry: 'RO',
     },
     ...(isPublishable(input.email) && { email: input.email }),
-    ...(isPublishable(input.image) && { image: input.image, logo: input.image }),
+    ...(isPublishable(input.image) && { image: input.image }),
     areaServed: input.addressLocality,
     sameAs: [...input.sameAs],
   };

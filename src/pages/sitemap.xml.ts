@@ -8,7 +8,7 @@ import { STATIC_ROUTES, renderSitemap } from '@shared/seo/sitemap';
 export const GET: APIRoute = async ({ site: astroSite }) => {
   const posts = await getPublishedPosts();
   const entries = [
-    ...STATIC_ROUTES.map((path) => ({ path: withBase(path) })),
+    ...STATIC_ROUTES.filter((path) => path !== '/blog/' || posts.length > 0).map((path) => ({ path: withBase(path) })),
     ...posts.map((post) => ({ path: withBase(`/blog/${post.id}/`), lastmod: lastModified(post.data) })),
   ];
   return new Response(renderSitemap(entries, siteRootUrl(astroSite, site.url, import.meta.env.BASE_URL)), {

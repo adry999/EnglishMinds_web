@@ -22,7 +22,7 @@ export function formatLeadEmail(record: LeadRecord): { subject: string; text: st
     `Primită: ${formatReceivedAt(record.createdAt, { withYear: true })}`,
     `Acord: politica v${record.policyVersion}`,
     '',
-    'Datele se șterg automat după 12 luni.',
+    'Din baza de date, cererea se șterge automat după 12 luni. Șterge și acest email până atunci.',
   ];
   return { subject: `Cerere nouă de lecție demo – ${SOURCE_LABELS[record.source]}`, text: lines.join('\n') };
 }
