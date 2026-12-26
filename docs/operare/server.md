@@ -81,7 +81,7 @@ Reîncercarea notificărilor, la fiecare 10 minute:
 */10 * * * * /calea/completa/node --env-file=/cale/.env /calea/aplicatiei/notify-pending-leads.cjs >> ~/logs/notify.log 2>&1
 ```
 
-Redirecționarea (`>> ~/logs/... 2>&1`) este necesară: cPanel trimite pe email tot ce scrie un cron, iar altfel ai primi un email la fiecare rulare cu eroare. Creează folderul o dată (`mkdir -p ~/logs`). Jobul scrie în log doar când a găsit cereri de retrimis sau a eșuat; când renunță la o cerere după a treia încercare scrie o eroare cu numărul cererii (id), ca să suni părintele din baza de date.
+Redirecționarea (`>> ~/logs/... 2>&1`) este necesară: cPanel trimite pe email tot ce scrie un cron, iar altfel ai primi un email la fiecare rulare cu eroare. Creează folderul o dată (`mkdir -p ~/logs`). Jobul scrie în log doar când a găsit cereri de retrimis sau a eșuat; când renunță la o cerere după 250 de încercări (circa 40 de ore) scrie o eroare cu numărul cererii (id), ca să suni părintele din baza de date.
 
 Jobul are nevoie de exactamente aceleași variabile de mediu ca aplicația, toate (nu doar cele `DB_*`): configurarea se validează integral la pornire, iar dacă lipsește ceva jobul se oprește fără să șteargă nimic. Rulează-l cu același fișier de mediu (`--env-file=/cale/.env`, ca în linia de mai sus) sau cu variabilele setate în panou. Ce șterge curățarea și cât se păstrează: [`date-personale.md`](date-personale.md).
 

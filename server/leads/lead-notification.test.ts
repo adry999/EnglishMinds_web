@@ -21,7 +21,7 @@ describe('formatLeadEmail', () => {
     expect(text).toContain('UTM: instagram / — / demo-toamna');
     expect(text).toContain('Primită: 11.10.2026, 12:30');
     expect(text).toContain('Acord: politica v2');
-    expect(text).toContain('Datele se șterg automat după 12 luni.');
+    expect(text).toContain('Din baza de date, cererea se șterge automat după 12 luni. Șterge și acest email până atunci.');
   });
 
   it('uses dashes for missing values and omits the test line for other sources', () => {

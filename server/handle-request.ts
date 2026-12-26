@@ -1,18 +1,21 @@
 import { POLICY_VERSION } from '@shared/contracts/policy';
+import { errorFieldsWithoutMessage } from './leads/error-fields';
 import { submitLead, type SubmitLeadDeps } from './leads/submit-lead';
 
 export type RequestContext = { readonly clientIp: string | null };
 export type RequestHandler = (request: Request, context: RequestContext) => Promise<Response>;
 
+export type RequestHandlerDeps = SubmitLeadDeps & { readonly checkDatabase: () => Promise<unknown> };
+
 export const MAX_BODY_BYTES = 10_000;
 
 const INVALID_BODY = Symbol('invalid-body');
 
-export function createRequestHandler(deps: SubmitLeadDeps): RequestHandler {
+export function createRequestHandler(deps: RequestHandlerDeps): RequestHandler {
   return async (request, context) => {
     const { pathname } = new URL(request.url);
     if ((request.method === 'GET' || request.method === 'HEAD') && pathname === '/api/health') {
-      return json(200, { ok: true, policyVersion: POLICY_VERSION });
+      return handleHealth(deps);
     }
     if (pathname === '/api/lead') {
       if (request.method !== 'POST') return json(405, { ok: false, error: 'method_not_allowed' }, { allow: 'POST' });
@@ -20,6 +23,16 @@ export function createRequestHandler(deps: SubmitLeadDeps): RequestHandler {
     }
     return json(404, { ok: false, error: 'not_found' });
   };
+}
+
+async function handleHealth(deps: RequestHandlerDeps): Promise<Response> {
+  try {
+    await deps.checkDatabase();
+    return json(200, { ok: true, policyVersion: POLICY_VERSION });
+  } catch (error) {
+    deps.logger.error('[health] database unreachable', errorFieldsWithoutMessage(error));
+    return json(503, { ok: false, error: 'database' });
+  }
 }
 
 async function handleLead(request: Request, context: RequestContext, deps: SubmitLeadDeps): Promise<Response> {

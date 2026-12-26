@@ -10,7 +10,7 @@ Cookie-urile sunt fișiere mici pe care site-ul le păstrează în browserul tă
 
 ## Cele trei categorii
 
-- **Necesare.** Ține minte alegerea ta despre cookie-uri. Fără ele bannerul ar apărea la fiecare vizită. Nu cer acord.
+- **Necesare.** Țin minte alegerea ta despre cookie-uri. Fără ele bannerul ar apărea la fiecare vizită. Nu cer acord.
 - **Statistici.** Ne arată câți vizitatori avem și ce pagini se citesc, ca să facem site-ul mai bun. Pornesc doar dacă accepți.
 - **Marketing.** Ne arată ce reclame Meta și Google aduc rezervări. Pornesc doar dacă accepți și nu primesc niciodată numele sau telefonul tău.
 

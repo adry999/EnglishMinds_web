@@ -44,7 +44,7 @@ Se aplică legea română.
 
 ## Protecția consumatorului
 
-Ai drepturi ca și consumator. Poți contacta oricând Autoritatea Națională pentru Protecția Consumatorilor (ANPC, [anpc.ro](https://anpc.ro)).
+Ai drepturi în calitate de consumator. Poți contacta oricând Autoritatea Națională pentru Protecția Consumatorilor (ANPC, [anpc.ro](https://anpc.ro)).
 
 Dacă ai o reclamație pe care nu am rezolvat-o împreună, poți apela la soluționarea alternativă a litigiilor (SAL), pe platforma ANPC: [reclamatiisal.anpc.ro](https://reclamatiisal.anpc.ro/).
 

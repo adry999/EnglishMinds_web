@@ -171,13 +171,15 @@ describe('built pages', () => {
     expect(types).toContain('FAQPage');
   });
 
-  it('the sitemap lists every built page except the 404, and every published article', () => {
+  it('the sitemap lists every built page except the 404 and an empty blog, and every published article', () => {
     const xml = read('sitemap.xml');
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     const built = readdirSync(dist, { recursive: true, encoding: 'utf8' })
       .filter((file) => file.endsWith('index.html'))
       .map((file) => `https://englishminds.ro/${file.replace(/\\/g, '/').replace(/index\.html$/, '')}`);
-    expect([...locs].sort()).toEqual([...built].sort());
+    const hasPosts = built.some((url) => /\/blog\/.+/.test(url));
+    const listed = built.filter((url) => hasPosts || !url.endsWith('/blog/'));
+    expect([...locs].sort()).toEqual([...listed].sort());
     expect(xml).not.toContain('404');
   });
 
@@ -196,6 +198,12 @@ describe('built pages', () => {
   it('the cookie policy shows the cookie table', () => {
     const html = read('cookies/index.html');
     for (const name of ['em_consent', '_ga', '_fbp', '_fbc', '_gcl_']) expect(html).toContain(name);
+  });
+
+  it('hides the blog from the menu, the footer and the sitemap while it has no published posts', () => {
+    const hasPosts = readdirSync(join(dist, 'blog')).some((entry) => statSync(join(dist, 'blog', entry)).isDirectory());
+    expect(read('index.html').includes('href="/blog/"')).toBe(hasPosts);
+    expect(read('sitemap.xml').includes('/blog/')).toBe(hasPosts);
   });
 
   it('robots.txt points to the sitemap', () => {
@@ -256,9 +264,9 @@ describe('built pages', () => {
     for (const block of jsonLdBlocks(read(page))) expect(JSON.stringify(block)).not.toContain('TODO');
   });
 
-  it('home ships the organization with a logo and no empty FAQ', () => {
-    const org = jsonLdBlocks(read('index.html')).find((b) => Array.isArray((b as { '@type': unknown })['@type'])) as { logo: string; areaServed: string };
-    expect(org.logo).toMatch(/^https:\/\/englishminds\.ro\/_astro\/.+\.jpg$/);
+  it('home ships the organization with a photo and no empty FAQ', () => {
+    const org = jsonLdBlocks(read('index.html')).find((b) => Array.isArray((b as { '@type': unknown })['@type'])) as { image: string; areaServed: string };
+    expect(org.image).toMatch(/^https:\/\/englishminds\.ro\/_astro\/.+\.jpg$/);
     expect(org.areaServed).toBe('Cluj-Napoca');
   });
 

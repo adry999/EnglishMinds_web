@@ -2,7 +2,7 @@ import type { Clock, LeadDispatcher, LeadRepository, Logger } from '../leads/por
 
 export const RETRY_AFTER_MS = 5 * 60 * 1000;
 export const RETRY_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
-export const MAX_TOTAL_NOTIFY_ATTEMPTS = 3;
+export const MAX_TOTAL_NOTIFY_ATTEMPTS = 250;
 const BATCH = 50;
 
 export type NotifyPendingDeps = {
