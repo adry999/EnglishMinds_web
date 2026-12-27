@@ -19,6 +19,21 @@ import Header from '@shared/ui/Header.astro';
     </div>
   </main>
   <Footer showCta={false} />
+  <script>
+    import { LEVEL_TEST_COMPLETED, createLeadFormRequested } from '@shared/contracts/domain-events';
+
+    const bookOnThisPage = (event: MouseEvent): void => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      document.dispatchEvent(createLeadFormRequested());
+    };
+
+    document.addEventListener(
+      LEVEL_TEST_COMPLETED,
+      () => document.querySelector<HTMLAnchorElement>('.site-header__cta')?.addEventListener('click', bookOnThisPage),
+      { once: true },
+    );
+  </script>
 </BaseLayout>
 
 <style>
