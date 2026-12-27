@@ -33,10 +33,16 @@ test('level test -> diploma -> booking form, child name never sent', async ({ pa
   await expect(page.locator('.level-test__diploma-name')).toHaveText(CHILD);
 
   const form = leadForm.locator('form');
-  await page.getByRole('banner').getByRole('link', { name: 'Rezervă lecția demo' }).click();
-  await expect(page).toHaveURL(/\/test-de-nivel\/$/);
-  await expect(form.getByLabel('Numele părintelui')).toBeFocused();
-  await page.getByLabel('Cui se decernează diploma?').focus();
+  const demoLinks = [
+    page.getByRole('banner').getByRole('link', { name: 'Rezervă lecția demo' }),
+    page.getByRole('contentinfo').getByRole('link', { name: 'Lecție demo gratuită' }),
+  ];
+  for (const link of demoLinks) {
+    await link.click();
+    await expect(page).toHaveURL(/\/test-de-nivel\/$/);
+    await expect(form.getByLabel('Numele părintelui')).toBeFocused();
+    await page.getByLabel('Cui se decernează diploma?').focus();
+  }
   await page.locator('level-test').getByRole('button', { name: 'Rezervă lecția demo' }).click();
   await expect(form.getByLabel('Numele părintelui')).toBeFocused();
   await expect(form.getByLabel('Numele părintelui')).toBeInViewport();
