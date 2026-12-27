@@ -30,7 +30,9 @@ import Header from '@shared/ui/Header.astro';
 
     document.addEventListener(
       LEVEL_TEST_COMPLETED,
-      () => document.querySelector<HTMLAnchorElement>('.site-header__cta')?.addEventListener('click', bookOnThisPage),
+      () => {
+        for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href$="/lectie-demo/"]')) link.addEventListener('click', bookOnThisPage);
+      },
       { once: true },
     );
   </script>
